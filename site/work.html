@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work | Rishekesh B</title>
+<meta name="description" content="Projects by Rishekesh B: a serverless AI resume analyzer, a RAG chatbot with citations and a 3D browser game. Working builds first, in-progress builds after.">
+<meta name="theme-color" content="#1B1A18">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Work | Rishekesh B">
+<meta property="og:description" content="Cloud and AI projects, each built end to end.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/iserif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="room">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <nav class="seg" aria-label="Pages">
+    <a class="logo" href="./" aria-label="Rishekesh B, home">RB</a>
+    <a href="./">Me</a>
+    <a href="work.html" aria-current="page">Work</a>
+    <a href="game.html">Game</a>
+    <a href="journey.html">Journey</a>
+    <a class="hot" href="./#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="chan"><i class="on"></i>5 channels · 3 working · 2 in progress</p>
+    <h1>The <em>work</em></h1>
+    <p class="lead">Cloud and AI projects, each built end to end: design, code, infrastructure, tests and monitoring. The working ones come first. The ones still being built are at the end.</p>
+  </div>
+</section>
+
+<!-- WORKING -->
+<section class="sect" aria-labelledby="k-working">
+  <div class="wrap">
+    <p class="kick" id="k-working"><i class="on"></i>Working</p>
+
+    <article class="case reveal" id="game">
+      <a class="shot" href="game.html" aria-label="Open the Give Back the Sun page">
+        <span class="scr"><img src="assets/img/gbts-boss.webp" width="1600" height="900" loading="lazy" alt="A towering boss with a burning core rises over a sundial arena in Give Back the Sun."></span>
+      </a>
+      <div class="case-body">
+        <p class="lab">3D browser game · Playable</p>
+        <h2>Give Back the Sun</h2>
+        <p>A third-person alien shooter that runs in your browser. Three worlds, fifteen stages and six bosses in one 1.2 MB HTML file, with every model, shader and sound generated in code.</p>
+        <p class="tags"><span>JavaScript</span><span>three.js</span><span>WebGL2</span><span>GLSL</span><span>Web Audio</span></p>
+        <p class="links">
+          <a class="pill solid" href="play/index.html" target="_blank" rel="noopener">Play it <span aria-hidden="true">↗</span></a>
+          <a class="pill line" href="game.html">How it's built</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="case flip reveal" id="analyzer">
+      <a class="shot" href="https://d13hnc4jdk2cj2.cloudfront.net/" target="_blank" rel="noopener" aria-label="Open the AI Resume Analyzer live demo">
+        <span class="scr"><img src="assets/img/analyzer.webp" width="1440" height="900" loading="lazy" alt="AI Resume Analyzer landing page with the headline 'Resumes that get read'."></span>
+      </a>
+      <div class="case-body">
+        <p class="lab">Serverless · Generative AI · Live</p>
+        <h2>AI Resume Analyzer</h2>
+        <p>Upload a resume, name the role you want, and get an ATS score, the keywords you're missing and specific fixes in about 30 seconds.</p>
+        <ol class="flow" aria-label="Pipeline">
+          <li>S3</li><li>Lambda</li><li>Textract</li><li>Bedrock</li><li>DynamoDB</li>
+        </ol>
+        <ul class="ticks">
+          <li>Event-driven pipeline behind API Gateway and CloudFront, all defined as infrastructure as code with AWS SAM.</li>
+          <li>Files are validated before any paid AI call. Least-privilege IAM per function, private encrypted storage, throttling and automatic 30-day deletion.</li>
+          <li>CloudWatch metric filters, alarms and a dashboard, which I used to track down and fix a real production failure.</li>
+        </ul>
+        <p class="tags"><span>Python</span><span>Amazon Bedrock</span><span>Textract</span><span>Lambda</span><span>DynamoDB</span><span>API Gateway</span><span>Cognito</span><span>AWS SAM</span></p>
+        <p class="links">
+          <a class="pill solid" href="https://d13hnc4jdk2cj2.cloudfront.net/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+          <a class="pill line" href="https://github.com/RisheDubs/ai-resume-analyzer" target="_blank" rel="noopener">Source on GitHub</a>
+        </p>
+      </div>
+    </article>
+
+    <article class="case reveal" id="docuchat">
+      <a class="shot" href="https://github.com/RisheDubs/bedrock-rag-chatbot" target="_blank" rel="noopener" aria-label="Open DocuChat on GitHub">
+        <span class="scr"><img src="assets/img/docuchat-chat.jpg" width="800" height="500" loading="lazy" alt="DocuChat answering a question about bike returns with a numbered citation and the source passages underneath."></span>
+      </a>
+      <div class="case-body">
+        <p class="lab">RAG · Evaluation · Security</p>
+        <h2>DocuChat</h2>
+        <p>A chatbot that answers only from your documents. Every fact has a numbered citation that links to the exact passage, and when the documents don't cover a question it says so instead of guessing.</p>
+        <ol class="flow" aria-label="Pipeline">
+          <li>Question</li><li>pgvector + full-text</li><li>Rank fusion</li><li>Claude on Bedrock</li><li>Cited answer</li>
+        </ol>
+        <ul class="ticks">
+          <li>Hybrid retrieval: vector similarity plus Postgres full-text search, merged with Reciprocal Rank Fusion so exact terms like prices and plan names aren't lost.</li>
+          <li>A 25-question eval set runs in CI on every push. It caught a chunking bug early and lifted MRR from 0.943 to 0.955.</li>
+          <li>Tested defences against rate-limit bypass, cost abuse, brute force, oversized uploads and prompt injection, each with its own test.</li>
+        </ul>
+        <p class="tags"><span>Python</span><span>FastAPI</span><span>Amazon Bedrock</span><span>PostgreSQL</span><span>pgvector</span><span>Docker</span><span>Terraform</span><span>GitHub Actions</span></p>
+        <p class="links">
+          <a class="pill line" href="https://github.com/RisheDubs/bedrock-rag-chatbot" target="_blank" rel="noopener">Source on GitHub</a>
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- IN PROGRESS -->
+<section class="sect" aria-labelledby="k-soon">
+  <div class="wrap">
+    <p class="kick" id="k-soon"><i></i>In progress</p>
+
+    <article class="wip reveal" id="cake">
+      <span class="scr noise"><canvas width="160" height="120"></canvas><em>Tuning in</em></span>
+      <div class="case-body">
+        <p class="lab">AI ordering platform · Go</p>
+        <h2>Cake Shop</h2>
+        <p>An online cake shop with an "Ask the baker" assistant. It answers price and delivery questions through tool calls against the live menu, so it can't invent facts.</p>
+        <ul class="ticks">
+          <li>Test-driven Go REST API on Lambda</li>
+          <li>Multi-account AWS foundation with SSO and budget alerts</li>
+          <li>Linting and race-enabled tests on every pull request</li>
+        </ul>
+        <p class="tags"><span>Go</span><span>Lambda</span><span>DynamoDB</span><span>Cognito</span><span>Claude tool calling</span><span>Next.js</span></p>
+        <p class="links"><a class="pill line" href="https://github.com/RisheDubs/cake-shop" target="_blank" rel="noopener">Follow it on GitHub <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </article>
+
+    <article class="wip reveal" id="inkwell">
+      <span class="scr noise"><canvas width="160" height="120"></canvas><em>Tuning in</em></span>
+      <div class="case-body">
+        <p class="lab">Private journal app · Go</p>
+        <h2>Inkwell</h2>
+        <p>A private, notebook-style journal app. Each user's entries sit behind Cognito sign-in with encrypted storage and short-lived pre-signed URLs.</p>
+        <ul class="ticks">
+          <li>Go API with unit and integration test suites</li>
+          <li>SSE-KMS encrypted S3 storage</li>
+          <li>Built in phases with architecture decision records</li>
+        </ul>
+        <p class="tags"><span>Go</span><span>MongoDB</span><span>React</span><span>TypeScript</span><span>Cognito</span><span>Docker</span></p>
+        <p class="links"><a class="pill line" href="https://github.com/RisheDubs/inkwell" target="_blank" rel="noopener">Follow it on GitHub <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </article>
+
+    <div class="endcta">
+      <p class="serif">Want the person behind the builds?</p>
+      <div><a class="pill solid" href="journey.html">Read my journey</a><a class="pill line" href="./#contact">Say hello</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot dark">
+  <div class="wrap">
+    <span>© <span class="yr">2026</span> Rishekesh B · Melbourne, Australia</span>
+    <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/rishekesh-b-95641120b" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/RisheDubs" target="_blank" rel="noopener">GitHub</a><a href="./">Me</a><a href="game.html">Game</a><a href="journey.html">Journey</a></nav>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
