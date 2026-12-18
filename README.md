@@ -2,6 +2,26 @@
 
 My portfolio site. Plain HTML, CSS and JavaScript with no framework, no build step and no third-party requests. It is served from a private S3 bucket through CloudFront with Origin Access Control.
 
+![Home page: my name in large serif type behind my portrait](docs/screenshots/home.jpg)
+
+## Screenshots
+
+| | |
+|---|---|
+| ![The hero turns into a resume poster as you scroll](docs/screenshots/home-poster.jpg) **Home, scrolled.** The hero turns into a resume poster. | ![Achievement tiles with the main numbers](docs/screenshots/achievements.jpg) **Achievements.** The numbers I can stand behind. |
+| ![Statement section with the four steps I work through](docs/screenshots/statement.jpg) **How I work.** Design, build, ship, watch. | ![A wall of screens showing each project](docs/screenshots/projects.jpg) **Now showing.** Working projects first, in-progress ones after. |
+| ![Project write-up for the AI Resume Analyzer](docs/screenshots/work.jpg) **Work.** A write-up for each project. | ![Give Back the Sun showcase page](docs/screenshots/game.jpg) **Game.** Give Back the Sun, playable in the browser. |
+| ![Journey page with experience and credentials](docs/screenshots/journey.jpg) **Journey.** Experience, skills and credentials. | |
+
+On a phone:
+
+<p>
+  <img src="docs/screenshots/phone-home.jpg" width="280" alt="Home page on a phone">
+  <img src="docs/screenshots/phone-projects.jpg" width="280" alt="Project screens on a phone">
+</p>
+
+## Structure
+
 ```
 portfolio/
 ├── site/                  # everything that gets uploaded
@@ -13,9 +33,10 @@ portfolio/
 │   ├── assets/            # site.css, site.js, fonts, images
 │   └── play/index.html    # Give Back the Sun (one self-contained file)
 ├── infra/template.yaml    # CloudFormation: S3 + CloudFront + index rewrite function
-└── scripts/
-    ├── serve.mjs          # local preview
-    └── deploy.ps1         # create or update the stack, upload, refresh the cache
+├── scripts/
+│   ├── serve.mjs          # local preview
+│   └── deploy.ps1         # create or update the stack, upload, refresh the cache
+└── docs/screenshots/      # the pictures in this README, not uploaded
 ```
 
 ## The photo
