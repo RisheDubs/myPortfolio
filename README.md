@@ -13,6 +13,7 @@ My portfolio site. Plain HTML, CSS and JavaScript with no framework, no build st
 | ![Project write-up for the AI Resume Analyzer](docs/screenshots/work.jpg) **Work.** A write-up for each project. | ![Give Back the Sun showcase page](docs/screenshots/game.jpg) **Game.** Give Back the Sun, playable in the browser. |
 | ![Journey page with experience and credentials](docs/screenshots/journey.jpg) **Journey.** Experience, skills and credentials. | |
 
+
 On a phone:
 
 <p>
