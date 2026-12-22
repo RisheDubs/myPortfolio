@@ -6,6 +6,7 @@ My portfolio site. Plain HTML, CSS and JavaScript with no framework, no build st
 
 ## Screenshots
 
+
 | | |
 |---|---|
 | ![The hero turns into a resume poster as you scroll](docs/screenshots/home-poster.jpg) **Home, scrolled.** The hero turns into a resume poster. | ![Achievement tiles with the main numbers](docs/screenshots/achievements.jpg) **Achievements.** The numbers I can stand behind. |
