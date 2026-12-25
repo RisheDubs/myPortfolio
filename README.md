@@ -22,6 +22,7 @@ On a phone:
   <img src="docs/screenshots/phone-projects.jpg" width="280" alt="Project screens on a phone">
 </p>
 
+
 ## Structure
 
 ```
