@@ -15,6 +15,7 @@ My portfolio site. Plain HTML, CSS and JavaScript with no framework, no build st
 | ![Journey page with experience and credentials](docs/screenshots/journey.jpg) **Journey.** Experience, skills and credentials. | |
 
 
+
 On a phone:
 
 <p>
